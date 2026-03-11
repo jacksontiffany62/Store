@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Texas Liquidation Outlet</title>
+
+<style>
+
+body{
+font-family:Arial;
+margin:0;
+background:#f5f5f5;
+}
+
+header{
+background:#111;
+color:white;
+padding:20px;
+text-align:center;
+}
+
+nav{
+background:#222;
+padding:12px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+color:white;
+}
+
+nav .links a{
+margin-right:15px;
+color:white;
+text-decoration:none;
+font-weight:bold;
+}
+
+.cart{
+cursor:pointer;
+background:#e63946;
+padding:8px 12px;
+border-radius:5px;
+}
+
+.hero{
+height:400px;
+background:url("https://images.unsplash.com/photo-1607083206869-4c7672e72a8a") center/cover;
+display:flex;
+align-items:center;
+justify-content:center;
+color:white;
+font-size:40px;
+font-weight:bold;
+text-shadow:2px 2px 10px black;
+}
+
+.container{
+width:90%;
+margin:auto;
+padding:40px 0;
+}
+
+.products{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:25px;
+}
+
+.product{
+background:white;
+padding:15px;
+border-radius:8px;
+box-shadow:0 3px 10px rgba(0,0,0,0.1);
+text-align:center;
+}
+
+.product img{
+width:100%;
+height:200px;
+object-fit:cover;
+border-radius:6px;
+}
+
+.price{
+color:#e63946;
+font-size:20px;
+font-weight:bold;
+}
+
+button{
+background:#e63946;
+color:white;
+border:none;
+padding:10px 15px;
+margin-top:10px;
+cursor:pointer;
+border-radius:5px;
+}
+
+#cartBox{
+position:fixed;
+right:0;
+top:0;
+width:320px;
+height:100%;
+background:white;
+box-shadow:-3px 0 10px rgba(0,0,0,0.2);
+padding:20px;
+display:none;
+flex-direction:column;
+}
+
+.cart-item{
+border-bottom:1px solid #ddd;
+padding:10px 0;
+}
+
+.checkout{
+background:#111;
+margin-top:20px;
+}
+
+footer{
+background:#111;
+color:white;
+text-align:center;
+padding:20px;
+margin-top:40px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>TEXAS LIQUIDATION OUTLET</h1>
+<p>Wholesale Pallets • Discount Merchandise</p>
+</header>
+
+<nav>
+
+<div class="links">
+<a href="#">Home</a>
+<a href="#">Shop</a>
+<a href="#">Pallet Deals</a>
+<a href="#">Contact</a>
+</div>
+
+<div class="cart" onclick="toggleCart()">
+Cart (<span id="cartCount">0</span>)
+</div>
+
+</nav>
+
+<div class="hero">
+Save Up To 80% On Liquidation Deals
+</div>
+
+<div class="container">
+
+<h2>Featured Deals</h2>
+
+<div class="products">
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1581291519195-ef11498d1cf5">
+<h3>Electronics Liquidation Box</h3>
+<p class="price">$89</p>
+<button onclick="addToCart('Electronics Box',89)">Add to Cart</button>
+</div>
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1606813909027-5a4f1d4f8f8c">
+<h3>Amazon Mystery Box</h3>
+<p class="price">$49</p>
+<button onclick="addToCart('Mystery Box',49)">Add to Cart</button>
+</div>
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a">
+<h3>Tool Bundle</h3>
+<p class="price">$129</p>
+<button onclick="addToCart('Tool Bundle',129)">Add to Cart</button>
+</div>
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1580910051074-3eb694886505">
+<h3>Home Goods Bundle</h3>
+<p class="price">$79</p>
+<button onclick="addToCart('Home Bundle',79)">Add to Cart</button>
+</div>
+
+</div>
+
+</div>
+
+<div id="cartBox">
+
+<h2>Your Cart</h2>
+
+<div id="cartItems"></div>
+
+<h3>Total: $<span id="cartTotal">0</span></h3>
+
+<button class="checkout" onclick="checkout()">Checkout</button>
+
+</div>
+
+<footer>
+
+<p>© 2026 Texas Liquidation Outlet</p>
+
+</footer>
+
+<script>
+
+let cart=[]
+let total=0
+
+function addToCart(name,price){
+
+cart.push({name,price})
+
+total+=price
+
+document.getElementById("cartCount").innerText=cart.length
+
+renderCart()
+
+}
+
+function renderCart(){
+
+let items=document.getElementById("cartItems")
+
+items.innerHTML=""
+
+cart.forEach(item=>{
+items.innerHTML+=`
+<div class="cart-item">
+${item.name} - $${item.price}
+</div>`
+})
+
+document.getElementById("cartTotal").innerText=total
+
+}
+
+function toggleCart(){
+
+let cartBox=document.getElementById("cartBox")
+
+cartBox.style.display=cartBox.style.display==="flex"?"none":"flex"
+
+}
+
+function checkout(){
+
+alert("Checkout integration ready for Stripe / PayPal")
+
+}
+
+</script>
+
+</body>
+</html>
